@@ -30,7 +30,7 @@ Instructions:
 
   try {
     const { text } = await generateText({
-      model: groq("llama-3.3-70b-versatile"),
+      model: groq("openai/gpt-oss-120b"),
       system: systemPrompt + "\n\nCRITICAL: Respond ONLY in valid JSON format. Do NOT wrap in markdown blocks like ```json. The JSON must have exactly two properties: `question` (string) and `isFinished` (boolean).",
       messages: isInitial ? [{ role: "user", content: "Hello, I am ready to start the interview." }] : chatHistory,
     })
@@ -53,7 +53,7 @@ Analyze the candidate's responses carefully and provide a structured JSON evalua
 
   try {
     const { text } = await generateText({
-      model: groq("llama-3.3-70b-versatile"),
+      model: groq("openai/gpt-oss-120b"),
       system: systemPrompt + "\n\nCRITICAL: Respond ONLY in valid JSON format without markdown blocks. The JSON must match this structure exactly: { \"technicalScore\": number, \"communicationScore\": number, \"strengths\": string[], \"weaknesses\": string[], \"summary\": string, \"finalVerdict\": string }",
       messages: chatHistory,
     })
@@ -86,7 +86,7 @@ Each question should be practical and test the candidate's actual competency in 
 
   try {
     const { text } = await generateText({
-      model: groq("llama-3.3-70b-versatile"),
+      model: groq("openai/gpt-oss-120b"),
       system: systemPrompt + "\n\nCRITICAL: Respond ONLY with a valid JSON object containing a `questions` array of exactly 5 objects. Do NOT wrap in markdown blocks like ```json. Example format: { \"questions\": [ { \"question\": \"...\", \"type\": \"...\" } ] }",
       prompt: "Generate 5 specific questions based heavily on the job description. ONLY OUTPUT JSON.",
     })
@@ -127,7 +127,7 @@ You will be given a candidate's resume text. Your job is to:
 
   try {
     const { text } = await generateText({
-      model: groq("llama-3.3-70b-versatile"),
+      model: groq("openai/gpt-oss-120b"),
       system: systemPrompt + "\n\nCRITICAL: Respond ONLY in valid JSON format without markdown blocks. Format exactly as: { \"resumeScore\": number, \"resumeSummary\": string, \"customQuestions\": [ { \"question\": string, \"type\": string } ] }",
       prompt: `Here is the candidate's resume:\n\n${resumeText.slice(0, 8000)}`, // trim to avoid token limits
     })

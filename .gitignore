@@ -17,3 +17,5 @@ node_modules
 scratch/
 tsconfig.tsbuildinfo
 *.tsbuildinfo
+.vercel
+.env*

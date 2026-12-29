@@ -242,6 +242,28 @@ export async function getDashboardDataAction() {
     timeline.push({ date: label, interviews: count })
   }
 
+  // Verdict distribution from completed evaluations. The original build returned a
+  // hardcoded empty array here, so the dashboard chart could never render.
+  const verdictCounts = new Map<string, number>()
+  for (const i of completed) {
+    const verdict = (i as any).evaluation_summary?.finalVerdict
+    if (typeof verdict === "string" && verdict.trim().length > 0) {
+      const key = verdict.trim()
+      verdictCounts.set(key, (verdictCounts.get(key) || 0) + 1)
+    }
+  }
+  const verdictColor = (name: string) => {
+    const v = name.toLowerCase()
+    if (v.includes("strong hire")) return "#15803d"
+    if (v.includes("hire")) return "#22c55e"
+    if (v.includes("maybe") || v.includes("mixed")) return "#f59e0b"
+    if (v.includes("no") || v.includes("reject")) return "#ef4444"
+    return "#6366f1"
+  }
+  const verdictStats = Array.from(verdictCounts.entries())
+    .sort((a, b) => b[1] - a[1])
+    .map(([name, value]) => ({ name, value, color: verdictColor(name) }))
+
   const recentActivity = all.slice(0, 10).map((i) => ({
     id: i.id,
     candidateName: i.candidate_name,
@@ -258,7 +280,7 @@ export async function getDashboardDataAction() {
       pendingInterviews: pending.length,
       completionRate: all.length ? Math.round((completed.length / all.length) * 100) : 0,
       avgResumeScore: Math.round(avgScore * 10) / 10,
-      verdictStats: [],
+      verdictStats,
       activityTimeline: timeline,
     },
     recentActivity,

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useTransition } from "react"
-import { loginAction, signupAction } from "@/app/actions/auth"
+import { loginAction, signupAction, demoLoginAction } from "@/app/actions/auth"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -61,6 +61,22 @@ export function AuthForm() {
             </form>
         </CardContent>
         <CardFooter className="flex flex-col gap-4">
+            <Button
+                type="button"
+                variant="outline"
+                className="w-full h-11"
+                disabled={isPending}
+                onClick={() =>
+                    startTransition(async () => {
+                        const result = await demoLoginAction()
+                        if (result && "error" in result && result.error) toast.error(result.error)
+                        else router.push("/dashboard")
+                    })
+                }
+            >
+                {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                Explore the live demo (sample data)
+            </Button>
             <div className="text-center text-sm text-slate-600">
             {isLogin ? "Don't have an account? " : "Already have an account? "}
             <button type="button" onClick={() => setIsLogin(!isLogin)} className="font-semibold text-primary hover:underline" disabled={isPending}>

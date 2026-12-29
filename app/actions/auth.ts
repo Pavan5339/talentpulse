@@ -54,3 +54,18 @@ export async function logoutAction() {
   await supabase.auth.signOut()
   redirect("/")
 }
+
+// Demo build: one-click sign-in to the seeded sample recruiter account.
+// Credentials live in server-only env vars; nothing is exposed to the client bundle.
+export async function demoLoginAction() {
+  const email = process.env.DEMO_EMAIL
+  const password = process.env.DEMO_PASSWORD
+  if (!email || !password) {
+    return { error: "Demo account is not configured on this deployment." }
+  }
+  const supabase = await createClient()
+  const { error } = await supabase.auth.signInWithPassword({ email, password })
+  if (error) return { error: error.message }
+  revalidatePath("/", "layout")
+  return { success: true }
+}
