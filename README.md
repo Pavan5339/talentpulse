@@ -1,3 +1,25 @@
+> ### Demo build: what actually runs at the live URL
+>
+> The live deployment is a demo build, and three things differ from the description below. They are stated
+> here rather than left for someone to discover:
+>
+> 1. **The interview is typed, not spoken.** The voice interview room needs a Vapi key, which the demo does
+>    not have. When no Vapi key is configured the app serves a text interview room that runs the same
+>    pipeline: the same question generation, the same evaluation call, the same database writes. You type
+>    your answers instead of speaking them. Everything after the transcript (scoring, verdict, persistence)
+>    is identical.
+> 2. **Row-level security is demo-grade.** The `jobs` and `interviews` tables are readable and writable by
+>    the anonymous key so a public candidate flow works without auth. That is fine for a public demo and
+>    wrong for production, where writes must happen server-side with the service role and candidates must
+>    reach their interview through a signed per-candidate token.
+> 3. **The model is `openai/gpt-oss-120b`, not `llama-3.3-70b-versatile`.** The original model is not
+>    available on the free Groq tier; the demo build calls a model that is. The table below still lists the
+>    original choice.
+>
+> The demo login is the "Explore the live demo (sample data)" button on the login page. It signs into a
+> seeded recruiter account through a server action; the credentials are server-side environment variables
+> and never reach the browser bundle.
+
 # TalentPulse: AI-Powered Candidate Interviewing Platform
 
 TalentPulse is a state-of-the-art web application that automates candidate screening, customized interview question generation, and real-time voice interviews. Built on Next.js, Supabase, Groq AI, and Vapi, it acts as an intelligent co-pilot for technical recruiters and hiring managers.
